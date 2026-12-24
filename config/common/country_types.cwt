@@ -320,8 +320,8 @@ country_type = {
 	trade_routes_available = single_alias_right[trigger_clause]
 
 	### List of modules countries of this should have.
-	## A module controls what code a country will use for a specific system, for instance we can decide to run a completely different economy module that uses cats as main currency ( if such a module exists, that is )
-	## Only one module per module type is allowed
+	### A module controls what code a country will use for a specific system, for instance we can decide to run a completely different economy module that uses cats as main currency ( if such a module exists, that is )
+	### Only one module per module type is allowed
 	## cardinality = 0..1
 	modules = {
 		## cardinality = 0..1

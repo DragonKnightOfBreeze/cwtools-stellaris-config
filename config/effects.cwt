@@ -1162,7 +1162,7 @@ alias[effect:locked_random_list] = {
 ### All enclosed effects may or may not be executed depending on set chance
 ## scopes = any
 alias[effect:random] = {
-	chance = int_value_field[1...99]
+	chance = int_value_field[1..99]
 	## cardinality = 1..inf
 	alias_name[effect] = alias_match_left[effect]
 }
@@ -2167,7 +2167,6 @@ alias[effect:create_rebels] = {
 		civic = random
 	}
 	species = scope_group[target_species]
-	species = enum[buildable_pop_species]
 	## cardinality = 0..1
 	ethos = random
 	## cardinality = 0..1
@@ -2212,8 +2211,6 @@ alias[effect:create_army] = {
 	## cardinality = 0..1
 	species = scope_group[target_species]
 	## cardinality = 0..1
-	species = enum[buildable_pop_species]
-	## cardinality = 0..1
 	leader = scope_group[target_leader]
 	## cardinality = 0..1
 	## push_scope = army
@@ -2230,9 +2227,6 @@ alias[effect:create_leader] = {
 	### Other scopes will simply default to this.owner_main_species
 	## cardinality = 0..1
 	species = scope_group[target_species]
-	### Other scopes will simply default to this.owner_main_species
-	## cardinality = 0..1
-	species = enum[buildable_pop_species]
 	class = <leader_class>
 	class = random
 	class = random_ruler
@@ -2325,9 +2319,6 @@ alias[effect:clone_leader] = {
 	### Other scopes will simply default to this.owner_main_species
 	## cardinality = 0..1
 	species = scope_group[target_species]
-	### Other scopes will simply default to this.owner_main_species
-	## cardinality = 0..1
-	species = enum[buildable_pop_species]
 	## cardinality = 0..1
 	class = <leader_class>
 	## cardinality = 0..1
@@ -2417,8 +2408,6 @@ alias[effect:modify_species] = {
 	## cardinality = 0..1
 	species = scope_group[target_species]
 	## cardinality = 0..1
-	species = enum[buildable_pop_species]
-	## cardinality = 0..1
 	### new base species; default: auto (uses species)
 	base = scope_group[target_species]
 	## cardinality = 0..1
@@ -2478,7 +2467,6 @@ alias[effect:change_species] = scope_group[target_species]
 ## scopes = { country }
 alias[effect:change_dominant_species] = {
 	species = scope_group[target_species]
-	species = enum[buildable_pop_species]
 	## cardinality = 0..1
 	change_all = yes
 }
@@ -2998,8 +2986,6 @@ alias[effect:create_army_transport] = {
 	## cardinality = 0..1
 	species = scope_group[target_species]
 	## cardinality = 0..1
-	species = enum[buildable_pop_species]
-	## cardinality = 0..1
 	## push_scope = ship
 	effect = single_alias_right[effect_clause]
 }
@@ -3030,8 +3016,6 @@ alias[effect:create_colony] = {
 	## cardinality = 0..1
 	species = scope_group[target_species]
 	## cardinality = 0..1
-	species = enum[buildable_pop_species]
-	## cardinality = 0..1
 	species = scalar    #key
 	## cardinality = 0..1
 	ethos = random
@@ -3056,7 +3040,7 @@ alias[effect:create_fleet] = {
 	## cardinality = 0..1
 	name = scope[fleet]
 	## cardinality = 0..1
-	parent = sceop[fleet]
+	parent = scope[fleet]
 	## cardinality = 0..1
 	parent = none
 	## cardinality = 0..1
@@ -3199,8 +3183,6 @@ alias[effect:create_pop_group] = {
 	## cardinality = 0..1
 	species = scope_group[target_species]
 	## cardinality = 0..1
-	species = enum[buildable_pop_species]
-	## cardinality = 0..1
 	pop_group = scope[pop_group]
 	## cardinality = 0..1
 	ethos = random
@@ -3257,7 +3239,6 @@ alias[effect:create_saved_leader] = {
 	## cardinality = 0..1
 	class = <leader_class>
 	species = scope_group[target_species]
-	species = enum[buildable_pop_species]
 	## cardinality = 0..1
 	event_leader = bool
 	## cardinality = 0..1
@@ -3446,8 +3427,6 @@ alias[effect:modify_army] = {
 	owner = scope_group[target_country]
 	## cardinality = 0..1
 	species = scope_group[target_species]
-	## cardinality = 0..1
-	species = enum[buildable_pop_species]
 	## cardinality = 0..1
 	type = <army>
 }
@@ -4035,8 +4014,6 @@ alias[effect:start_colony] = {
 	owner = scope_group[target_country]
 	## cardinality = 0..1
 	species = scope_group[target_species]
-	## cardinality = 0..1
-	species = enum[buildable_pop_species]
 	## cardinality = 0..1
 	species = scalar    #key
 	## cardinality = 0..1
@@ -9509,7 +9486,7 @@ alias[effect:steal_specimens] = {
 ## scopes = { country }
 alias[effect:release_vivarium_fauna] = {
 	## cardinality = 1..1
-	category = <ship_category>
+	category = <ship_categories>
 	## cardinality = 1..1
 	category = all
 	## cardinality = 0..1
@@ -9686,7 +9663,6 @@ alias[effect:remove_pop_amount] = {
 	## cardinality = 0..1
 	growth_category = localisation
 }
-bonus_pop_growth
 
 ### Scales the amount of pops in the scope pop group
 ## scopes = { pop_group }
@@ -10361,8 +10337,8 @@ alias[effect:add_resource_to_local_stockpile] = {
 }
 
 ### Cancels the scoped to contract.
+### Has options for whether the contract cost should be refunded to the issuer, and if messages of the cancellation should be shown to the player.
 ## scopes = { mission }
-Has options for whether the contract cost should be refunded to the issuer, and if messages of the cancellation should be shown to the player.
 alias[effect:cancel_contract] = {
 	### (optional - default: yes)
 	## cardinality = 0..1
@@ -10771,8 +10747,8 @@ alias[effect:set_faction_ideology] = scope[ideology]
 alias[effect:set_faction_ideology] = none
 
 ### Adds the specified contract to a target system.
+### The issuing country is the scoped country, contract and system are specified as parameter to the effect. You can additionally restrict who can pick up the contract by using a target
 ## scopes = { country }
-The issuing country is the scoped country, contract and system are specified as parameter to the effect. You can additionally restrict who can pick up the contract by using a target
 alias[effect:issue_contract] = {
 	contract = <mission>
 	location = scope_group[spatial_object]
@@ -11244,5 +11220,5 @@ alias[effect:transfer_resource_stockpile] = {
 	target = scope[country]
 	### optional: multiplies all transferred resources by a variable if this is less than 1, all resources are removed from the ship but the target only receives a fraction, e.g.mult = 0.5 would give the target 50 % of the ship's stockpile with the remainder disappearing
 	## cardinality = 0..1
-	mult = <variable>
+	mult = value_field
 }
