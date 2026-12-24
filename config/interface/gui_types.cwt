@@ -854,11 +854,11 @@ alias[gui_standard_element:moveable] = 0
 alias[gui_standard_element:hide] = bool
 
 alias[gui_sprite:spriteType] = <sprite>
-alias[gui_sprite:spriteType] = <progressbar>
-alias[gui_sprite:spriteType] = <piechart>
+alias[gui_sprite:spriteType] = <sprite.progressbar>
+alias[gui_sprite:spriteType] = <sprite.piechart>
 alias[gui_sprite:quadTextureSprite] = <sprite>
-alias[gui_sprite:quadTextureSprite] = <progressbar>
-alias[gui_sprite:quadTextureSprite] = <piechart>
+alias[gui_sprite:quadTextureSprite] = <sprite.progressbar>
+alias[gui_sprite:quadTextureSprite] = <sprite.piechart>
 alias[gui_sprite:frame] = int
 
 ### Position before animation in pixels

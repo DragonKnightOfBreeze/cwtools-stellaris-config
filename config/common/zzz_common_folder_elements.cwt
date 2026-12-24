@@ -1,4 +1,4 @@
-+#this file contains all elements that are stored in the common folder itself!
+#this file contains all elements that are stored in the common folder itself!
 
 types = {
 	type[alert] = {

@@ -5,6 +5,6 @@ types = {
     }
 }
 
-resource_regions = {
+resource_region = {
     amount = int
 }

@@ -2738,7 +2738,7 @@ alias[trigger:num_ships_in_debris] = {
 ### Checks whether the galaxy size if of a certain type
 ### galaxy_size=medium
 ## scopes = any
-alias[trigger:galaxy_size] = <map_setup_scenario>
+alias[trigger:galaxy_size] = <setup_scenario>
 
 ### Checks the country's diplomatic weight
 ## scopes = { country }
@@ -5691,7 +5691,7 @@ alias[trigger:is_on_border] = bool
 alias[trigger:is_infertile] = bool
 
 ### Returns the amount of influence on a system
-## Scopes = { galactic_object }
+## scopes = { galactic_object }
 alias[trigger:cosmic_storm_influence_value] == value_field
 
 ### Counts the number of pops that adhere to a faction
@@ -6694,7 +6694,7 @@ alias[trigger:num_waystation_pacts] == int_value_field
 ## scopes = { country }
 alias[trigger:resource_stockpile_percent] = {
 	resource = <resource>
-	value = value_field[0.0...1.0]
+	value = value_field[0.0..1.0]
 }
 
 ### Checks the number of starbases in the same waystation network as the scoped starbase

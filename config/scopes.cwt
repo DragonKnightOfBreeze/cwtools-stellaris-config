@@ -1,5 +1,8 @@
 
 scopes = {
+    Ideology = {
+        aliases = { ideology }
+    }
     "No Scope" = {
         aliases = { no_scope }
     }

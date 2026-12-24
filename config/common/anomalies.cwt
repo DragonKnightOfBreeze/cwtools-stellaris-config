@@ -50,7 +50,7 @@ anomaly_category = {
 
 	### Default 0. 0.0 - 1.0 (0 to 100%) chance category will NOT spawn even if it is picked by the anomaly die roll. Used to make categories for unusual objects (e.g. black holes) actually rare.
 	## cardinality = 0..1
-	null_spawn_chance = float[0.0...1.0]
+	null_spawn_chance = float[0.0..1.0]
 
 	### default NO, if true will spawn category only once per empire
 	## cardinality = 0..1

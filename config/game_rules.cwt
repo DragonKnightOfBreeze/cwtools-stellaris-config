@@ -13,8 +13,8 @@ game_rules = {
 		alias_name[trigger] = alias_match_left[trigger]
 	}
 
-	## Root = claimer
-	## This = system
+	### Root = claimer
+	### This = system
 	## replace_scopes = { this = system root = country }
 	can_add_claim = {
 		alias_name[trigger] = alias_match_left[trigger]
